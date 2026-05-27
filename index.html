@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Calendar</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .calendar-container {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            width: 350px;
+            overflow: hidden;
+        }
+        .calendar-header {
+            background: #4caf50;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+        .calendar-header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+        .calendar-grid {
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            text-align: center;
+        }
+        .day-name {
+            font-weight: bold;
+            color: #888;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+        .day {
+            padding: 10px 0;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 0.9rem;
+        }
+        .day:hover {
+            background: #e8f5e9;
+        }
+        .day.today {
+            background: #4caf50;
+            color: #fff;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="calendar-container">
+        <div class="calendar-header">
+            <h1 id="month-year"></h1>
+        </div>
+        <div class="calendar-grid" id="calendar-grid"></div>
+    </div>
+    <script>
+        const date = new Date();
+        const year = date.getFullYear();
+        const month = date.getMonth();
+        const today = date.getDate();
+
+        const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+        document.getElementById('month-year').innerText = `${monthNames[month]} ${year}`;
+
+        const grid = document.getElementById('calendar-grid');
+        const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        
+        dayNames.forEach(name => {
+            const el = document.createElement('div');
+            el.className = 'day-name';
+            el.innerText = name;
+            grid.appendChild(el);
+        });
+
+        const firstDay = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+        for (let i = 0; i < firstDay; i++) {
+            const empty = document.createElement('div');
+            grid.appendChild(empty);
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+            const el = document.createElement('div');
+            el.className = 'day';
+            if (day === today) el.classList.add('today');
+            el.innerText = day;
+            grid.appendChild(el);
+        }
+    </script>
+</body>
+</html>
